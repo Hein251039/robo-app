@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ログインした「自分」だけが読める・書ける
+    // YOUR_UID を Firebase コンソール → Authentication → Users の「ユーザー UID」に置き換える
+    function isOwner() { return request.auth != null && request.auth.uid == "YOUR_UID"; }
+    match /{document=**} {
+      allow read, write: if isOwner();
+    }
+  }
+}

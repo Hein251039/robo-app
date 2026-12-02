@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robo People</title>
+<meta name="theme-color" content="#1f2328">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Robo">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">🤖</span> Robo People</div>
+  <div id="robotStatus" class="pill off">● offline</div>
+</header>
+
+<!-- ログイン -->
+<section id="loginView" class="card hidden">
+  <h2>Sign in</h2>
+  <p class="muted">Only the owner can manage who the robot knows.</p>
+  <input id="email" type="email" placeholder="Email" autocomplete="username">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="loginBtn" class="primary">Sign in</button>
+  <p id="loginErr" class="err"></p>
+</section>
+
+<main id="appView" class="hidden">
+  <!-- 人の一覧 -->
+  <section class="card">
+    <div class="row">
+      <h2>People</h2>
+      <button id="openAdd" class="primary small">＋ Add</button>
+    </div>
+    <ul id="peopleList" class="list"></ul>
+    <p id="emptyPeople" class="muted">No one registered yet.</p>
+  </section>
+
+  <!-- 追加フォーム -->
+  <section id="addCard" class="card hidden">
+    <h2>Add a person</h2>
+    <input id="newName" type="text" placeholder="Name" maxlength="20">
+    <div class="seg">
+      <label><input type="radio" name="role" value="owner"> 👑 Owner</label>
+      <label><input type="radio" name="role" value="friend" checked> 🙂 Friend</label>
+    </div>
+    <label class="photoBtn">📸 Take a selfie
+      <input id="photo" type="file" accept="image/*" capture="user" hidden>
+    </label>
+    <img id="preview" class="preview hidden" alt="">
+    <label class="consent"><input id="consent" type="checkbox"> This person agreed to register their face.</label>
+    <div class="row">
+      <button id="cancelAdd">Cancel</button>
+      <button id="saveAdd" class="primary">Register</button>
+    </div>
+    <p id="addErr" class="err"></p>
+  </section>
+
+  <!-- リモコン -->
+  <section class="card">
+    <h2>Remote</h2>
+    <div class="pad">
+      <span></span><button data-cmd="FORWARD">⬆️</button><span></span>
+      <button data-cmd="LEFT">⬅️</button><button data-cmd="STOP" class="stop">✋</button><button data-cmd="RIGHT">➡️</button>
+      <span></span><button data-cmd="BACK">⬇️</button><span></span>
+    </div>
+    <div class="row wrap">
+      <button data-cmd="DANCE">💃 Dance</button>
+      <button data-cmd="WAVE">👋 Wave</button>
+      <button data-cmd="WEATHER">🌦 Weather</button>
+    </div>
+  </section>
+
+  <!-- 記録 -->
+  <section class="card">
+    <h2>Log</h2>
+    <ul id="logList" class="log"></ul>
+  </section>
+
+  <p class="center"><button id="logoutBtn" class="link">Sign out</button></p>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
